@@ -18,6 +18,7 @@ input, select { min-height: 44px; border: 1px solid #cbd5e1; border-radius: 7px;
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px max(24px, calc((100vw - 1040px) / 2)); background: white; border-bottom: 1px solid #e2e8f0; }
 .brand { color: $ink; font-size: 22px; font-weight: 750; white-space: nowrap; }
 .brand span { margin-left: 8px; color: #64748b; font-size: 15px; font-weight: 500; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
 .version, .site-footer { color: #64748b; font-size: 13px; }
 .page { width: min(1040px, calc(100% - 40px)); margin: 48px auto 80px; }
 .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
@@ -37,6 +38,7 @@ h1 { margin: 2px 0 8px; font-size: clamp(26px, 4vw, 34px); letter-spacing: -.03e
 
 @import "../../View/Todo/TodoEditPanel.cshtml.scss";
 @import "../../View/Todo/TodoListPanel.cshtml.scss";
+@import "../../Pages/Samples/JsonSample.cshtml.scss";
 
 @media (max-width: 600px) {
     .site-header { padding: 16px 20px; flex-wrap: wrap; }

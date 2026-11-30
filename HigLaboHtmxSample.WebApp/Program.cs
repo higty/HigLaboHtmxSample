@@ -58,6 +58,7 @@ app.Use(async (httpContext, next) =>
         await httpContext.Response.WriteAsync($"<p class=\"message error\" role=\"alert\">{message}</p>");
     }
 });
+app.MapGet("/samples/higlabo-json", RazorRenderer.View("/Pages/Samples/JsonSample.cshtml"));
 app.MapPageTodo();
 app.MapViewTodo();
 app.Run();

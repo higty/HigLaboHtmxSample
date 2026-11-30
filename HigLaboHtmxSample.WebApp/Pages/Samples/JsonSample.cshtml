@@ -1,0 +1,75 @@
+@{
+    Layout = "/Pages/_Layout.cshtml";
+    ViewData["Title"] = "HigLabo UIデモ";
+    var titles = new[] { "設計を確認する", "サンプルを実装する", "画面を確認する" };
+}
+<section class="json-sample-page" json-sample-panel="true" parameter-panel="true">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">HIGLABO UI</p>
+            <h1>行選択とJSON生成</h1>
+            <p class="description">入力値を変えて「JSONを生成」を押すと、HigLaboJsonの解析結果を確認できます。DBへの保存は行いません。</p>
+        </div>
+    </div>
+    <div class="card">
+        <label class="sample-name">一覧名
+            <input type="text" name="ListName" value="HTMXサンプルの作業" />
+        </label>
+        <p class="description">行や「選択」ボタンを押すと、ItemGroupが選択行に<code>current="true"</code>を付け、SCSSでハイライトします。</p>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr><th>行</th><th>タイトル</th><th>優先度</th><th>有効</th></tr>
+                </thead>
+                <tbody name="Todos" hig-property-type="Array">
+                    @for (var i = 0; i < titles.Length; i++)
+                    {
+                        var rowNumber = i + 1;
+                        <tr hig-property-type="Object" item-group="JsonSampleRows" item-group-id="@rowNumber"
+                            current="@(i == 0 ? "true" : null)">
+                            <td>
+                                <button type="button" item-group="JsonSampleRows" item-group-id="@rowNumber"
+                                        current="@(i == 0 ? "true" : null)" aria-label="行@(rowNumber) を選択">選択 @rowNumber</button>
+                            </td>
+                            <td>
+                                <label><span class="visually-hidden">行@(rowNumber) タイトル</span><input type="text" name="Title" value="@titles[i]" /></label>
+                            </td>
+                            <td>
+                                <label><span class="visually-hidden">行@(rowNumber) 優先度</span><input type="number" name="Priority" value="@rowNumber" min="1" max="3" /></label>
+                            </td>
+                            <td>
+                                <label><input type="checkbox" name="IsEnabled" checked="@(i != 2)" /><span class="visually-hidden">行@(rowNumber) 有効</span></label>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="sample-actions" hig-property-type="Ignore">
+            <button type="button" class="primary" class-invoker="click"
+                    class-invoker-args='{"ClassName":"SampleApp","FunctionName":"previewJson","Args":["[json-sample-panel]"]}'>JSONを生成</button>
+            <button type="button" class-invoker="click"
+                    class-invoker-args='{"ClassName":"ItemGroup","FunctionName":"changeCurrentItem","Args":["JsonSampleRows","1"]}'>先頭行を選択</button>
+        </div>
+    </div>
+    <div class="example-grid">
+        <section class="card">
+            <h2>生成されたJSON</h2>
+            <p class="description"><code>HigLaboJson.Parse(panel, "this")</code>の実行結果です。全3行を配列として含み、チェックボックスはboolean、テキストと数値入力は文字列になります。ハイライトする行の選択と送信対象は別です。</p>
+            <pre json-preview="true" aria-live="polite">「JSONを生成」を押してください。</pre>
+        </section>
+        <section class="card">
+            <h2>HTMLと処理の対応</h2>
+            <dl>
+                <dt><code>name="Todos" hig-property-type="Array"</code></dt>
+                <dd>tbodyをTodos配列として解析します。</dd>
+                <dt><code>hig-property-type="Object"</code></dt>
+                <dd>各行を1つのオブジェクトにし、name属性をプロパティ名にします。</dd>
+                <dt><code>item-group / item-group-id</code></dt>
+                <dd>同じグループの行から1行を選択します。Todo一覧にも使用しています。</dd>
+                <dt><code>class-invoker / class-invoker-args</code></dt>
+                <dd>登録したクラスのメソッドを呼び出します。「JSONを生成」はSampleApp.previewJson、「先頭行を選択」はItemGroup.changeCurrentItemを実行します。</dd>
+            </dl>
+        </section>
+    </div>
+</section>

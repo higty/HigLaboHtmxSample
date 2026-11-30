@@ -9,5 +9,7 @@
     .priority-1 { color: #b91c1c; background: #fee2e2; }
     .priority-2 { color: #1d4ed8; background: #dbeafe; }
     .priority-3 { color: #475569; background: #f1f5f9; }
+    tr[current="true"] td { background: #dbeafe; }
+    .select-row-button { min-height: 32px; padding: 4px 10px; font-size: 13px; }
     .edit-link { font-size: 14px; }
 }

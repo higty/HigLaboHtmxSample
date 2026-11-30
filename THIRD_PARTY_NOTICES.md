@@ -2,7 +2,7 @@
 
 ## HigLabo
 
-HigLabo.Web.UIの`HigLaboJson`、`HtmlElementQuery`、`ItemGroup`（TypeScript、生成済みJavaScript、source map）を、ローカルの`higlabo/Net9/HigLabo.Web.UI/StaticFiles`からコピーしています。
+HigLabo.Web.UIの`HigLaboJson`、`HtmlElementQuery`、`ItemGroup`、`ClassInvoker`（TypeScript、生成済みJavaScript、source map）を、ローカルの`higlabo/Net9/HigLabo.Web.UI/StaticFiles`からコピーしています。
 
 Source: https://github.com/higty/higlabo
 

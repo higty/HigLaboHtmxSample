@@ -12,6 +12,8 @@
 - 「すべて・期限あり・期限なし」の一覧絞り込み
 - Razorで生成したHTML断片による一覧と入力エラーの部分更新
 - HigLaboJsonによるJSON送信とASP.NET CoreのCSRF検証
+- ItemGroupによるTodo一覧とデモテーブルの選択行ハイライト
+- ClassInvokerからのメソッド呼び出しと、複数行JSONのプレビュー（DB不要）
 
 認証を持たないローカル学習用サンプルです。外部公開する場合は認証・認可、HTTPS、接続先などを利用環境に合わせて設定してください。
 
@@ -76,6 +78,7 @@ Reference/                HigLaboAppと同じHigLabo DLLと取得元・ハッシ
 | URL | 役割 |
 | --- | --- |
 | `GET /`、`GET /todo` | Todo一覧のページ |
+| `GET /samples/higlabo-json` | DB不要のItemGroup / ClassInvoker / HigLaboJsonデモ |
 | `GET /todo/add` | 追加ページ |
 | `GET /todo/{todoId}/edit` | 編集ページ |
 | `POST /View/TodoListPanel` | 期限条件に一致する一覧のHTML |
@@ -119,3 +122,31 @@ HigLabo.WebのNuGet 10系には未公開の依存パッケージがあるため�
 - 129文字のタイトル拒否、CSRFトークンなしのPOSTと不正な日付の400応答を確認しました。
 - DBのセットアップ案内と、DB未設定時に保存されないことを確認しました。
 - DBへのSQL適用は行っていません。DBを使う一覧取得・絞り込み・追加・編集・削除は、セットアップ後に確認してください。
+
+
+## ItemGroup / ClassInvoker / 複数行JSONのデモ
+
+起動後、ヘッダーの「UIデモ」または `/samples/higlabo-json` を開いてください。このページはDBのセットアップ前でも操作できます。
+
+1. 行の「選択」ボタンや入力欄をクリックすると、ItemGroupが該当する行に`current="true"`を設定し、SCSSで青くハイライトします。キーボードでも「選択」ボタンを操作できます。
+2. 一覧名・各行のタイトル・優先度・有効チェックを変更し、「JSONを生成」を押します。`HigLaboJson.Parse(panel, "this")`の実行結果を整形して表示します。全3行がTodos配列に入り、選択行に限定されません。数値入力も文字列で、チェック状態はbooleanで表現されます。
+3. 「先頭行を選択」はClassInvokerからItemGroup.changeCurrentItemへグループ名と行番号を渡し、1行目を選択します。
+
+配列の親要素には`name="Todos" hig-property-type="Array"`、各行には`hig-property-type="Object"`を付けます。行内のinputのname属性がプロパティ名になります。
+
+ClassInvokerの使用例は次の2つです。初期化時にSampleAppとItemGroupのインスタンスを`addClass`で登録しています。
+
+```html
+<button type="button" class-invoker="click"
+        class-invoker-args='{"ClassName":"SampleApp","FunctionName":"previewJson","Args":["[json-sample-panel]"]}'>
+    JSONを生成
+</button>
+<button type="button" class-invoker="click"
+        class-invoker-args='{"ClassName":"ItemGroup","FunctionName":"changeCurrentItem","Args":["JsonSampleRows","1"]}'>
+    先頭行を選択
+</button>
+```
+
+実装は`Pages/Samples/JsonSample.cshtml`と`wwwroot/js/App.ts`です。JSONは実際のパーサーで生成し、textContentで表示しています。このデモの操作はサーバーへ送信せず、保存もしません。既存のTodoフォームでは同じHigLaboJsonを使ってHTMXリクエストをJSON化しています。
+
+追加機能はブラウザーで行選択、ClassInvoker呼び出し、編集値・チェック状態のJSON反映を確認しています。DBを使うTodo一覧の行選択は、DBセットアップ後に確認してください。

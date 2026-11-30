@@ -6,18 +6,18 @@
     }
     else
     {
-        <p class="result-count">@Model.Count 件</p>
+        <p class="result-count">@Model.Count 件 · 行をクリックすると選択行をハイライトします。</p>
         <div class="table-scroll">
             <table>
                 <thead><tr><th>タイトル</th><th>優先度</th><th>期限</th><th><span class="visually-hidden">操作</span></th></tr></thead>
                 <tbody>
                     @foreach (var r in Model)
                     {
-                        <tr>
+                        <tr item-group="TodoRows" item-group-id="@r.TodoId">
                             <td class="title">@r.Title</td>
                             <td><span class="priority priority-@r.Priority">@(r.Priority == 1 ? "高" : r.Priority == 2 ? "中" : "低")</span></td>
                             <td>@(r.DueDate?.ToString("yyyy/MM/dd") ?? "—")</td>
-                            <td><a class="edit-link" href="/todo/@r.TodoId/edit">編集</a></td>
+                            <td><button type="button" class="select-row-button">選択</button> <a class="edit-link" href="/todo/@r.TodoId/edit">編集</a></td>
                         </tr>
                     }
                 </tbody>
