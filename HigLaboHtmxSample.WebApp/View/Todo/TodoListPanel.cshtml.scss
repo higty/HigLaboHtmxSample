@@ -1,0 +1,13 @@
+﻿.todo-list-panel {
+    .result-count { margin: 18px 0 8px; color: #64748b; font-size: 13px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 12px; font-size: 13px; color: #64748b; background: #f8fafc; font-weight: 600; white-space: nowrap; }
+    td { padding: 18px 12px; border-bottom: 1px solid #edf2f7; white-space: nowrap; }
+    .title { width: 60%; min-width: 180px; max-width: 440px; white-space: normal; overflow-wrap: anywhere; }
+    .priority { display: inline-block; padding: 2px 12px; border-radius: 100px; font-size: 13px; }
+    .priority-1 { color: #b91c1c; background: #fee2e2; }
+    .priority-2 { color: #1d4ed8; background: #dbeafe; }
+    .priority-3 { color: #475569; background: #f1f5f9; }
+    .edit-link { font-size: 14px; }
+}

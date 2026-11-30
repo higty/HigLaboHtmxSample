@@ -1,0 +1,14 @@
+﻿@model TodoEditPanel
+@{
+    Layout = "/Pages/_Layout.cshtml";
+    ViewData["Title"] = Model.EditMode == RecordEditMode.Add ? "Todoを追加" : "Todoを編集";
+}
+<div class="page-heading">
+    <div>
+        <a class="back-link" href="/todo">← Todo一覧</a>
+        <h1>@ViewData["Title"]</h1>
+    </div>
+</div>
+@{
+    await Html.RenderPartialAsync("/View/Todo/TodoEditPanel.cshtml", Model);
+}

@@ -1,0 +1,11 @@
+﻿.todo-edit-panel {
+    max-width: 680px;
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; font-weight: 600; }
+    .field input, .field select { width: 100%; font-weight: 400; }
+    .required, .optional { margin-left: 8px; color: #64748b; font-size: 12px; font-weight: 400; }
+    .required { color: #b91c1c; }
+    .field-error { color: #b91c1c; font-size: 13px; font-weight: 400; }
+    [aria-invalid="true"] { border-color: #dc2626; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+    .danger { margin-left: auto; }
+}

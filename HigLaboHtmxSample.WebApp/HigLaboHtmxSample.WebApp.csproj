@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>HigLaboHtmxSample</RootNamespace>
+        <UserSecretsId>HigLaboHtmxSample-WebApp</UserSecretsId>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
+        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    </ItemGroup>
+    <ItemGroup>
+        <Reference Include="HigLabo.CodeGenerator"><HintPath>..\Reference\HigLabo.CodeGenerator.dll</HintPath></Reference>
+        <Reference Include="HigLabo.Core"><HintPath>..\Reference\HigLabo.Core.dll</HintPath></Reference>
+        <Reference Include="HigLabo.Data"><HintPath>..\Reference\HigLabo.Data.dll</HintPath></Reference>
+        <Reference Include="HigLabo.Data.SqlServer"><HintPath>..\Reference\HigLabo.Data.SqlServer.dll</HintPath></Reference>
+        <Reference Include="HigLabo.DbSharp"><HintPath>..\Reference\HigLabo.DbSharp.dll</HintPath></Reference>
+        <Reference Include="HigLabo.DbSharp.SqlServer"><HintPath>..\Reference\HigLabo.DbSharp.SqlServer.dll</HintPath></Reference>
+        <Reference Include="HigLabo.Mapper"><HintPath>..\Reference\HigLabo.Mapper.dll</HintPath></Reference>
+        <Reference Include="HigLabo.NewtonsoftJson"><HintPath>..\Reference\HigLabo.NewtonsoftJson.dll</HintPath></Reference>
+        <Reference Include="HigLabo.Web"><HintPath>..\Reference\HigLabo.Web.dll</HintPath></Reference>
+        <Reference Include="HigLabo.Web.Api"><HintPath>..\Reference\HigLabo.Web.Api.dll</HintPath></Reference>
+    </ItemGroup>
+</Project>

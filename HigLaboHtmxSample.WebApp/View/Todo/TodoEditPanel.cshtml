@@ -1,0 +1,54 @@
+@model TodoEditPanel
+@{
+    var r = Model.Record;
+    var isEdit = Model.EditMode == RecordEditMode.Edit;
+    var savePath = isEdit ? "/api/todo/edit" : "/api/todo/add";
+}
+<form class="todo-edit-panel card" todo-edit-panel="true" parameter-panel="true"
+      hx-post="@savePath" hx-include="this" hx-target="this" hx-swap="outerHTML"
+      hx-sync="this:drop" novalidate>
+    @if (Model.MessageText.Length > 0)
+    {
+        <p class="message" role="status">@Model.MessageText</p>
+    }
+    @if (isEdit)
+    {
+        <input type="hidden" name="TodoId" value="@r.TodoId" />
+    }
+    <label class="field">
+        <span>タイトル <span class="required">必須</span></span>
+        <input type="text" name="Title" value="@r.Title" maxlength="128" autocomplete="off"
+               aria-invalid="@Model.InputErrors.ContainsKey("Title").ToString().ToLowerInvariant()" />
+        @if (Model.InputErrors.TryGetValue("Title", out var titleError))
+        {
+            <span class="field-error" role="alert">@titleError</span>
+        }
+    </label>
+    <label class="field">
+        <span>優先度</span>
+        <select name="Priority" aria-invalid="@Model.InputErrors.ContainsKey("Priority").ToString().ToLowerInvariant()">
+            <option value="1" selected="@(r.Priority == 1)">高</option>
+            <option value="2" selected="@(r.Priority == 2)">中</option>
+            <option value="3" selected="@(r.Priority == 3)">低</option>
+        </select>
+        @if (Model.InputErrors.TryGetValue("Priority", out var priorityError))
+        {
+            <span class="field-error" role="alert">@priorityError</span>
+        }
+    </label>
+    <label class="field">
+        <span>期限 <span class="optional">任意</span></span>
+        <input type="date" name="DueDate" value="@r.DueDate?.ToString("yyyy-MM-dd")" />
+    </label>
+    <div class="actions">
+        <button class="primary" type="submit">保存</button>
+        <a class="button" href="/todo">キャンセル</a>
+        @if (isEdit)
+        {
+            <button class="danger" type="button" hx-post="/api/todo/delete"
+                    hx-include="closest [parameter-panel]" hx-target="closest [todo-edit-panel]"
+                    hx-swap="outerHTML" hx-confirm="このTodoを削除しますか？"
+                    hx-sync="closest [parameter-panel]:drop">削除</button>
+        }
+    </div>
+</form>

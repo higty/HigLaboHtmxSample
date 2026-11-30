@@ -1,0 +1,58 @@
+{
+  "SourceRepository": "https://github.com/higty/higlabo",
+  "SourceCheckoutHead": "f09e26813db1558ea5a44f24dcf4802761400885",
+  "CopiedFrom": "HigLaboApp/Reference",
+  "HigLaboAppCheckoutHead": "ece72a736de3302400ced0a35540cd48763eb92d",
+  "Files": [
+    {
+      "Name": "HigLabo.CodeGenerator.dll",
+      "Version": "10.0.0.0",
+      "SHA256": "BA727D25A9EAA87478015255C8A75F0643EA49DAB2380E8D7FFD9846A2ADFA22"
+    },
+    {
+      "Name": "HigLabo.Core.dll",
+      "Version": "10.0.0.4",
+      "SHA256": "B555BF7292E7E0930688D0B3D29937C31B6A9958FA5353D165779D4978361897"
+    },
+    {
+      "Name": "HigLabo.Data.dll",
+      "Version": "10.0.0.1",
+      "SHA256": "D84352C77EF7E86D3832EEDBF741F7CADE81AD50173C889265ED5FF4B8F48753"
+    },
+    {
+      "Name": "HigLabo.Data.SqlServer.dll",
+      "Version": "10.0.0.0",
+      "SHA256": "B390AAA16F173296297F7C45D424AB257884BE0BEB6E6BC51338955CEF87E1A7"
+    },
+    {
+      "Name": "HigLabo.DbSharp.dll",
+      "Version": "10.0.1.0",
+      "SHA256": "151A666083B584F48B8162AFC7145B50132BDB4375FD48DCF89FD176BF1D189E"
+    },
+    {
+      "Name": "HigLabo.DbSharp.SqlServer.dll",
+      "Version": "10.0.0.0",
+      "SHA256": "2F10C1635B8FEB0E7AA7906D3AD3A13A3C84E1A998383386823011C64908639D"
+    },
+    {
+      "Name": "HigLabo.Mapper.dll",
+      "Version": "10.0.0.0",
+      "SHA256": "7572B62A00CE7EA8EA1E209C34876517BD5235B823A84D789BA9F5D762DBC2AB"
+    },
+    {
+      "Name": "HigLabo.NewtonsoftJson.dll",
+      "Version": "10.1.0.0",
+      "SHA256": "DD54E2F6FAC119E34D917FF1B5F0B0EF33C610363B32019B0076E316213972A9"
+    },
+    {
+      "Name": "HigLabo.Web.dll",
+      "Version": "10.0.0.2",
+      "SHA256": "1AD53C04385FFA6A9DE26AC8A48327CA0B8A93AE3006624680F14BCA3550383F"
+    },
+    {
+      "Name": "HigLabo.Web.Api.dll",
+      "Version": "10.0.0.0",
+      "SHA256": "97CBE69D7FE601C4EB01462BF58F2EC4331E2A3DC5F52EF6A1DA9EA6A9195BA9"
+    }
+  ]
+}

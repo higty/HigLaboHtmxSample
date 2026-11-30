@@ -1,0 +1,27 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery
+@{
+    var token = antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="@token" />
+    <title>@ViewData["Title"] · HigLabo HTMX Sample</title>
+    <link rel="stylesheet" href="/css/site.min.css" asp-append-version="true" />
+</head>
+<body hx-ext="higlabo-json">
+    <header class="site-header">
+        <a class="brand" href="/todo">HigLabo <span>HTMX Sample</span></a>
+        <span class="version">.NET 10 / HTMX 4</span>
+    </header>
+    <main class="page">
+        <div request-message-panel="true" aria-live="polite"></div>
+        @RenderBody()
+    </main>
+    <footer class="site-footer">ASP.NET Core + Razor + HTMX + DbSharp</footer>
+    <script src="/js/htmx-4.0.0.js" asp-append-version="true"></script>
+    <script type="module" src="/js/App.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+﻿{
+  "name": "higlabo-htmx-sample",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:typescript && npm run build:css",
+    "build:typescript": "tsc --project HigLaboHtmxSample.WebApp/tsconfig.json",
+    "build:css": "sass --silence-deprecation=import HigLaboHtmxSample.WebApp/wwwroot/css/site.scss:HigLaboHtmxSample.WebApp/wwwroot/css/site.css --style=expanded --no-source-map && sass --silence-deprecation=import HigLaboHtmxSample.WebApp/wwwroot/css/site.scss:HigLaboHtmxSample.WebApp/wwwroot/css/site.min.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "1.93.2",
+    "typescript": "5.9.3"
+  }
+}

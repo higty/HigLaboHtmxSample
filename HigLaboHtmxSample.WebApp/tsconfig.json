@@ -1,0 +1,21 @@
+﻿{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "noEmitOnError": true,
+    "removeComments": true,
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "newLine": "crlf",
+    "noImplicitAny": false
+  },
+  "include": [
+    "wwwroot/js/App.ts"
+  ]
+}

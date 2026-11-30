@@ -1,0 +1,37 @@
+﻿@{
+    Layout = "/Pages/_Layout.cshtml";
+    ViewData["Title"] = "Todo一覧";
+}
+<section class="todo-list-page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">TODO</p>
+            <h1>Todo一覧</h1>
+            <p class="description">タイトル、優先度、期限を管理するHTMXのサンプルです。</p>
+        </div>
+        <a class="button primary" href="/todo/add">Todoを追加</a>
+    </div>
+    <div class="card" parameter-panel="true">
+        <div class="toolbar">
+            <label>期限
+                <select name="DueDateNotNull"
+                        hx-trigger="change" hx-post="/View/TodoListPanel"
+                        hx-include="closest [parameter-panel]" hx-target="outer [todo-list-panel]"
+                        hx-swap="innerHTML" hx-sync="closest [parameter-panel]:replace">
+                    <option value="">すべて</option>
+                    <option value="true">期限あり</option>
+                    <option value="false">期限なし</option>
+                </select>
+            </label>
+            <button type="button" hx-post="/View/TodoListPanel"
+                    hx-include="closest [parameter-panel]" hx-target="outer [todo-list-panel]"
+                    hx-swap="innerHTML" hx-sync="closest [parameter-panel]:replace">再読み込み</button>
+        </div>
+        <div todo-list-panel="true" aria-live="polite"
+             hx-trigger="load" hx-post="/View/TodoListPanel"
+             hx-include="closest [parameter-panel]" hx-target="this" hx-swap="innerHTML"
+             hx-sync="closest [parameter-panel]:replace">
+            <p class="empty-state">読み込み中…</p>
+        </div>
+    </div>
+</section>
