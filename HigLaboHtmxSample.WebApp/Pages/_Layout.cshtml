@@ -1,6 +1,8 @@
 ﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery
 @{
     var token = antiforgery.GetAndStoreTokens(Context).RequestToken;
+    var isTodoPage = Context.Request.Path == "/" || Context.Request.Path.StartsWithSegments("/todo");
+    var isDemoPage = Context.Request.Path.StartsWithSegments("/samples");
 }
 <!DOCTYPE html>
 <html lang="ja">
@@ -14,7 +16,14 @@
 <body hx-ext="higlabo-json">
     <header class="site-header">
         <a class="brand" href="/todo">HigLabo <span>HTMX Sample</span></a>
-        <nav aria-label="メインナビゲーション"><a href="/todo">Todo</a><a href="/samples/higlabo-json">UIデモ</a></nav>
+        <nav aria-label="メインナビゲーション">
+            <a class="nav-link" href="/todo" aria-current="@(isTodoPage ? "page" : null)">
+                <span class="nav-label">TODO</span><span class="nav-description">タスク一覧</span>
+            </a>
+            <a class="nav-link" href="/samples/higlabo-json" aria-current="@(isDemoPage ? "page" : null)">
+                <span class="nav-label">UIデモ</span><span class="nav-description">行選択・JSON生成</span>
+            </a>
+        </nav>
         <span class="version">.NET 10 / HTMX 4</span>
     </header>
     <main class="page">

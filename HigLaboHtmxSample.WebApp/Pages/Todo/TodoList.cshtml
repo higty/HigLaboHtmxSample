@@ -12,6 +12,10 @@
         <a class="button primary" href="/todo/add">Todoを追加</a>
     </div>
     <div class="card" parameter-panel="true">
+        <div class="view-tabs" todo-view-tabs="true" role="group" aria-label="Todoの表示形式">
+            <button type="button" class="view-tab" item-group="TodoViewMode" item-group-id="List" current="true">リスト</button>
+            <button type="button" class="view-tab" item-group="TodoViewMode" item-group-id="Card">カード</button>
+        </div>
         <div class="toolbar">
             <label>期限
                 <select name="DueDateNotNull"

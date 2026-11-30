@@ -73,6 +73,7 @@ input, select {
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -97,9 +98,49 @@ input, select {
 
 .site-header nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 14px;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f1f5f9;
+}
+
+.site-header .nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: #334155;
+  text-decoration: none;
+}
+
+.site-header .nav-link:hover {
+  background: #dbeafe;
+}
+
+.site-header .nav-link[aria-current=page] {
+  color: white;
+  background: #2563eb;
+  box-shadow: 0 3px 8px rgba(29, 78, 216, 0.1607843137);
+}
+
+.site-header .nav-link[aria-current=page]:hover {
+  background: #1d4ed8;
+}
+
+.nav-label {
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.nav-description {
+  margin-top: 2px;
+  font-size: 11px;
+  opacity: 0.85;
 }
 
 .version, .site-footer {
@@ -307,6 +348,88 @@ h1 {
 .todo-list-panel .edit-link {
   font-size: 14px;
 }
+.todo-list-panel .todo-card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.todo-list-panel .todo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+}
+.todo-list-panel .todo-card[current=true] {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 1px #2563eb;
+}
+.todo-list-panel .card-title {
+  margin: 16px 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.todo-list-panel .card-details {
+  display: flex;
+  gap: 12px;
+  margin: auto 0 20px;
+  font-size: 14px;
+}
+.todo-list-panel .card-details dt {
+  color: #64748b;
+}
+.todo-list-panel .card-details dd {
+  margin: 0;
+}
+.todo-list-panel .card-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.todo-list-page .view-tabs {
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+  padding: 5px;
+  margin-bottom: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #f1f5f9;
+}
+.todo-list-page .view-tab {
+  min-width: 110px;
+  border: 0;
+  color: #475569;
+  background: transparent;
+  font-weight: 700;
+}
+.todo-list-page .view-tab[current=true] {
+  color: white;
+  background: #2563eb;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.1607843137);
+}
+.todo-list-page .toolbar {
+  flex-wrap: wrap;
+}
+.todo-list-page [todo-card-view] {
+  display: none;
+}
+.todo-list-page:has([todo-view-tabs] [item-group-id=Card][current=true]) [todo-list-view] {
+  display: none;
+}
+.todo-list-page:has([todo-view-tabs] [item-group-id=Card][current=true]) [todo-card-view] {
+  display: grid;
+}
 
 .json-sample-page .sample-name {
   display: flex;
@@ -402,7 +525,14 @@ h1 {
 @media (max-width: 600px) {
   .site-header {
     padding: 16px 20px;
-    flex-wrap: wrap;
+  }
+  .site-header nav {
+    order: 3;
+    flex: 1 0 100%;
+  }
+  .site-header .nav-link {
+    flex: 1;
+    min-width: 0;
   }
   .page {
     margin-top: 28px;

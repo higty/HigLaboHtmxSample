@@ -15,10 +15,16 @@ button:hover, .button:hover { background: #eff4fc; text-decoration: none; }
 .danger { color: #b91c1c; border-color: #fecaca; }
 input, select { min-height: 44px; border: 1px solid #cbd5e1; border-radius: 7px; padding: 8px 12px; color: $ink; background: white; }
 :focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
-.site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px max(24px, calc((100vw - 1040px) / 2)); background: white; border-bottom: 1px solid #e2e8f0; }
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px max(24px, calc((100vw - 1040px) / 2)); background: white; border-bottom: 1px solid #e2e8f0; }
 .brand { color: $ink; font-size: 22px; font-weight: 750; white-space: nowrap; }
 .brand span { margin-left: 8px; color: #64748b; font-size: 15px; font-weight: 500; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+.site-header nav { display: flex; gap: 5px; padding: 5px; border: 1px solid #e2e8f0; border-radius: 14px; background: #f1f5f9; }
+.site-header .nav-link { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 120px; padding: 10px 20px; border-radius: 10px; color: #334155; text-decoration: none; }
+.site-header .nav-link:hover { background: #dbeafe; }
+.site-header .nav-link[aria-current="page"] { color: white; background: #2563eb; box-shadow: 0 3px 8px #1d4ed829; }
+.site-header .nav-link[aria-current="page"]:hover { background: #1d4ed8; }
+.nav-label { font-size: 17px; font-weight: 750; line-height: 1.4; }
+.nav-description { margin-top: 2px; font-size: 11px; opacity: .85; }
 .version, .site-footer { color: #64748b; font-size: 13px; }
 .page { width: min(1040px, calc(100% - 40px)); margin: 48px auto 80px; }
 .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
@@ -38,10 +44,13 @@ h1 { margin: 2px 0 8px; font-size: clamp(26px, 4vw, 34px); letter-spacing: -.03e
 
 @import "../../View/Todo/TodoEditPanel.cshtml.scss";
 @import "../../View/Todo/TodoListPanel.cshtml.scss";
+@import "../../Pages/Todo/TodoList.cshtml.scss";
 @import "../../Pages/Samples/JsonSample.cshtml.scss";
 
 @media (max-width: 600px) {
-    .site-header { padding: 16px 20px; flex-wrap: wrap; }
+    .site-header { padding: 16px 20px; }
+    .site-header nav { order: 3; flex: 1 0 100%; }
+    .site-header .nav-link { flex: 1; min-width: 0; }
     .page { margin-top: 28px; }
     .page-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
     .card { padding: 18px; }

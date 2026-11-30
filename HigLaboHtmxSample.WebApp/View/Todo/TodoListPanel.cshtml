@@ -6,8 +6,8 @@
     }
     else
     {
-        <p class="result-count">@Model.Count 件 · 行をクリックすると選択行をハイライトします。</p>
-        <div class="table-scroll">
+        <p class="result-count">@Model.Count 件 · 行やカードをクリックすると選択項目をハイライトします。</p>
+        <div class="table-scroll" todo-list-view="true" aria-label="リスト形式">
             <table>
                 <thead><tr><th>タイトル</th><th>優先度</th><th>期限</th><th><span class="visually-hidden">操作</span></th></tr></thead>
                 <tbody>
@@ -22,6 +22,22 @@
                     }
                 </tbody>
             </table>
+        </div>
+        <div class="todo-card-grid" todo-card-view="true" aria-label="カード形式">
+            @foreach (var r in Model)
+            {
+                <article class="todo-card" item-group="TodoRows" item-group-id="@r.TodoId">
+                    <span class="priority priority-@r.Priority">優先度：@(r.Priority == 1 ? "高" : r.Priority == 2 ? "中" : "低")</span>
+                    <h2 class="card-title">@r.Title</h2>
+                    <dl class="card-details">
+                        <dt>期限</dt><dd>@(r.DueDate?.ToString("yyyy/MM/dd") ?? "設定なし")</dd>
+                    </dl>
+                    <div class="card-actions">
+                        <button type="button" class="select-row-button">選択</button>
+                        <a class="edit-link" href="/todo/@r.TodoId/edit">編集</a>
+                    </div>
+                </article>
+            }
         </div>
     }
 </div>
