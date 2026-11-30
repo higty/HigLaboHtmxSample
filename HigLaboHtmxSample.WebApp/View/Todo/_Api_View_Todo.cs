@@ -1,4 +1,5 @@
-﻿using HigLaboHtmxSample.Data;
+﻿using HigLabo.Core;
+using HigLaboHtmxSample.Data;
 
 namespace HigLaboHtmxSample.Core;
 
@@ -17,6 +18,7 @@ public static class Api_View_Todo
         var p = await context.CreateFromBody<TodoListPanelParameter>();
         if (await context.ValidateDatabaseSetting(setting) == false) { return; }
         var model = await DB.Todo_Get(p.DueDateNotNull);
+        context.Response.HtmlElementQueryInvoke("[todo-view-tabs] [current='true']", "setCurrentItem");
         await context.WriteHtmlAsync("/View/Todo/TodoListPanel.cshtml", model);
     }
 }

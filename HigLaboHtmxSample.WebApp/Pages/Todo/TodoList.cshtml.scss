@@ -3,9 +3,4 @@
     .view-tab { min-width: 110px; border: 0; color: #475569; background: transparent; font-weight: 700; }
     .view-tab[current="true"] { color: white; background: #2563eb; box-shadow: 0 2px 6px #1d4ed829; }
     .toolbar { flex-wrap: wrap; }
-    [todo-card-view] { display: none; }
-    &:has([todo-view-tabs] [item-group-id="Card"][current="true"]) {
-        [todo-list-view] { display: none; }
-        [todo-card-view] { display: grid; }
-    }
 }

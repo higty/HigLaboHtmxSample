@@ -20,6 +20,7 @@
         <Reference Include="HigLabo.Mapper"><HintPath>..\Reference\HigLabo.Mapper.dll</HintPath></Reference>
         <Reference Include="HigLabo.NewtonsoftJson"><HintPath>..\Reference\HigLabo.NewtonsoftJson.dll</HintPath></Reference>
         <Reference Include="HigLabo.Web"><HintPath>..\Reference\HigLabo.Web.dll</HintPath></Reference>
+        <Reference Include="HigLabo.Web.UI"><HintPath>..\Reference\HigLabo.Web.UI.dll</HintPath></Reference>
         <Reference Include="HigLabo.Web.Api"><HintPath>..\Reference\HigLabo.Web.Api.dll</HintPath></Reference>
     </ItemGroup>
 </Project>

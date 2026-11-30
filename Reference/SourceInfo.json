@@ -53,6 +53,11 @@
       "Name": "HigLabo.Web.Api.dll",
       "Version": "10.0.0.0",
       "SHA256": "97CBE69D7FE601C4EB01462BF58F2EC4331E2A3DC5F52EF6A1DA9EA6A9195BA9"
+    },
+    {
+      "Name": "HigLabo.Web.UI.dll",
+      "Version": "10.5.0.0",
+      "SHA256": "AE8BA669BF165DAC9D2EB9BA4B4096245720B434318970122FAC83EFE573127A"
     }
   ]
 }

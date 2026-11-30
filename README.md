@@ -168,7 +168,9 @@ ClassInvokerの使用例は次の2つです。初期化時にSampleAppとItemGro
 
 ヘッダーのTODOから一覧を開き、「リスト」「カード」のタブで表示形式を切り替えます。タブには`item-group="TodoViewMode"`と`item-group-id="List"`または`"Card"`を指定しています。
 
-ItemGroupがタブに付ける`current="true"`を、ページSCSSの`:has()`で参照して表示を切り替えます。タブはHTMXの更新領域の外に置いているため、期限の絞り込み・再読み込み後も表示形式を維持します。
+HigLaboAppと同じく、タブと表示パネルに同じ`item-group`・`item-group-id`を付けます。パネルには`item-group-current-only-visible`クラスを指定し、ItemGroupが直接付け替える`current="true"`で表示を切り替えます。
+
+タブはHTMX更新領域の外に置いています。HTML更新後は、HigLabo.Web.UIの`HtmlElementQueryInvoke("[todo-view-tabs] [current='true']", "setCurrentItem")`で現在のタブを新しい表示パネルにも反映します。この応答ヘッダーを既存のClassInvokerが処理し、期限絞り込み・再読み込み後も表示形式を維持します。
 
 リストとカードは同じ1回のDB取得結果から生成します。行・カードの選択も同じItemGroupを使用し、表示形式を切り替えても選択状態が対応します。新しいAPIやDBオブジェクトは追加していません。
 

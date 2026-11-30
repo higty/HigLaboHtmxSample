@@ -245,6 +245,10 @@ h1 {
   font-size: 14px;
 }
 
+.item-group-current-only-visible[item-group-id]:not([current=true]) {
+  display: none !important;
+}
+
 .todo-edit-panel {
   max-width: 680px;
 }
@@ -349,6 +353,7 @@ h1 {
   font-size: 14px;
 }
 .todo-list-panel .todo-card-grid {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 16px;
   margin-top: 16px;
@@ -420,15 +425,6 @@ h1 {
 }
 .todo-list-page .toolbar {
   flex-wrap: wrap;
-}
-.todo-list-page [todo-card-view] {
-  display: none;
-}
-.todo-list-page:has([todo-view-tabs] [item-group-id=Card][current=true]) [todo-list-view] {
-  display: none;
-}
-.todo-list-page:has([todo-view-tabs] [item-group-id=Card][current=true]) [todo-card-view] {
-  display: grid;
 }
 
 .json-sample-page .sample-name {

@@ -7,7 +7,8 @@
     else
     {
         <p class="result-count">@Model.Count 件 · 行やカードをクリックすると選択項目をハイライトします。</p>
-        <div class="table-scroll" todo-list-view="true" aria-label="リスト形式">
+        <div class="table-scroll item-group-current-only-visible" todo-list-view="true"
+             item-group="TodoViewMode" item-group-id="List" current="true" aria-label="リスト形式">
             <table>
                 <thead><tr><th>タイトル</th><th>優先度</th><th>期限</th><th><span class="visually-hidden">操作</span></th></tr></thead>
                 <tbody>
@@ -23,7 +24,8 @@
                 </tbody>
             </table>
         </div>
-        <div class="todo-card-grid" todo-card-view="true" aria-label="カード形式">
+        <div class="todo-card-grid item-group-current-only-visible" todo-card-view="true"
+             item-group="TodoViewMode" item-group-id="Card" aria-label="カード形式">
             @foreach (var r in Model)
             {
                 <article class="todo-card" item-group="TodoRows" item-group-id="@r.TodoId">

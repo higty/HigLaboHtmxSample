@@ -42,6 +42,10 @@ h1 { margin: 2px 0 8px; font-size: clamp(26px, 4vw, 34px); letter-spacing: -.03e
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .back-link { display: inline-block; margin-bottom: 12px; font-size: 14px; }
 
+.item-group-current-only-visible[item-group-id]:not([current='true']) {
+    display: none !important;
+}
+
 @import "../../View/Todo/TodoEditPanel.cshtml.scss";
 @import "../../View/Todo/TodoListPanel.cshtml.scss";
 @import "../../Pages/Todo/TodoList.cshtml.scss";
