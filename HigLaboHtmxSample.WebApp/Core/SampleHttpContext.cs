@@ -32,7 +32,7 @@ public class SampleHttpContext(IHttpContextAccessor accessor, RazorRenderer rend
             this.Response.Headers["HX-Reswap"] = "innerHTML";
         }
         this.Response.ContentType = "text/html; charset=utf-8";
-        await this.Response.WriteAsync("<p class=\"message\" role=\"status\">READMEの手順でSQLを適用し、ConnectionStrings:Todoを設定してください。</p>");
+        await this.Response.WriteAsync("<p class=\"message\" role=\"status\">READMEの手順でSQLを適用し、C:\\DevConfig\\aspnet-htmx-todo-sample-config.jsonのConnectionStringを設定してください。</p>");
         return false;
     }
 }

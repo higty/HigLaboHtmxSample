@@ -71,7 +71,7 @@ public static class Api_Todo
         }
         if (setting.IsDatabaseConfigured == false)
         {
-            model.MessageText = "READMEの手順でSQLを適用し、ConnectionStrings:Todoを設定してください。";
+            model.MessageText = "READMEの手順でSQLを適用し、C:\\DevConfig\\aspnet-htmx-todo-sample-config.jsonのConnectionStringを設定してください。";
             context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             await context.WriteHtmlAsync("/View/Todo/TodoEditPanel.cshtml", model);
             return;
@@ -124,7 +124,7 @@ public static class Api_Todo
         }
         if (setting.IsDatabaseConfigured == false)
         {
-            model.MessageText = "READMEの手順でSQLを適用し、ConnectionStrings:Todoを設定してください。";
+            model.MessageText = "READMEの手順でSQLを適用し、C:\\DevConfig\\aspnet-htmx-todo-sample-config.jsonのConnectionStringを設定してください。";
             context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             await context.WriteHtmlAsync("/View/Todo/TodoEditPanel.cshtml", model);
             return;

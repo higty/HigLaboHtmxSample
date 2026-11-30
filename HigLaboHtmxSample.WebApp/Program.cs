@@ -8,10 +8,9 @@ using Newtonsoft.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
-var setting = new SampleSetting
-{
-    ConnectionString = builder.Configuration.GetConnectionString("Todo") ?? "",
-};
+var configJson = File.ReadAllText(SampleSetting.ConfigFilePath);
+var setting = System.Text.Json.JsonSerializer.Deserialize<SampleSetting>(configJson)
+    ?? throw new InvalidOperationException($"設定ファイルを読み込めません: {SampleSetting.ConfigFilePath}");
 services.AddSingleton(setting);
 services.AddRazorPages();
 services.AddHttpContextAccessor();

@@ -30,21 +30,31 @@ HigLaboのDLLは`Reference`に同梱しています。ローカルのHigLaboApp�
 
 ### 1. データベースの作成
 
-SSMSで空のサンプル用データベース（例：`HigLaboHtmxSample`）を作成し、そのデータベースを選択して[Sql/Todo.sql](Sql/Todo.sql)を実行してください。
+SSMSでサンプル用データベース`aspnet_htmx_todo_sample`を作成し、そのデータベースを選択して[Sql/Todo.sql](Sql/Todo.sql)を実行してください。旧サンプルで作成済みのTodoテーブルと5つのストアドがあれば、そのDBをそのまま使用できます。
 
 このSQLは新規データベース用です。`Todo`テーブルと5つのストアドを作成します。既存のTodoテーブルがあるデータベースにはそのまま適用しないでください。アプリ起動時にDBの作成・変更・データ投入は行いません。
 
 ### 2. 接続文字列の設定
 
-リポジトリのルートから実行します。以下はローカルSQL Server / Windows認証の例です。
+旧サンプルのProgram.csと同じ外部JSONファイルを読み込みます。
 
-```powershell
-dotnet user-secrets set "ConnectionStrings:Todo" "Server=.;Database=HigLaboHtmxSample;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Connect Timeout=5;" --project .\HigLaboHtmxSample.WebApp
+```text
+C:\DevConfig\aspnet-htmx-todo-sample-config.json
 ```
 
-`TrustServerCertificate=True`はローカル開発用です。サーバー名と認証方式は利用環境に合わせて変更してください。実際の接続文字列をGitへ登録しないでください。
+ファイルの内容は次の形式です。ローカルSQL Server / Windows認証の例です。
 
-環境変数`ConnectionStrings__Todo`でも指定できます。User SecretsはDevelopment環境で読み込まれます。
+```json
+{
+  "ConnectionString": "Server=.;Database=aspnet_htmx_todo_sample;Trusted_Connection=Yes;Encrypt=True;TrustServerCertificate=True;Connection Timeout=120;"
+}
+```
+
+旧サンプル用のファイルが既にある場合は、そのファイルを共用できます。`TrustServerCertificate=True`はローカル開発用です。サーバー名とDB名は利用環境に合わせて変更してください。この設定ファイルはリポジトリの外に置き、実際の接続文字列をGitへ登録しないでください。
+
+起動時にJSONを読み込み、SampleSettingをDIへ登録します。設定の変更後はアプリを再起動してください。Debug / Releaseで同じファイルを使用します。接続文字列をUser Secretsや`appsettings.json`に設定する必要はありません。
+
+設定ファイルが存在しない場合やJSONが不正な場合は起動時にエラーになります。ファイルが存在し、ConnectionStringが空の場合は、画面に設定案内を表示します。
 
 ### 3. ビルドと実行
 
@@ -56,7 +66,7 @@ dotnet run --project .\HigLaboHtmxSample.WebApp --launch-profile http
 
 [http://localhost:5180](http://localhost:5180)を開いてください。Visual Studioではソリューションを開き、WebAppをスタートアッププロジェクトにして`http`プロファイルで起動できます。
 
-接続文字列が未設定でも一覧の枠と追加画面は表示できます。一覧の取得や保存にはDBのセットアップが必要で、未設定時は案内を表示します。代替のメモリデータは使用しません。
+設定ファイルが存在し、接続文字列が空の場合でも一覧の枠と追加画面は表示できます。一覧の取得や保存にはDBのセットアップが必要で、未設定時は案内を表示します。代替のメモリデータは使用しません。
 
 ## コードの構成
 
@@ -115,18 +125,19 @@ HigLabo.WebのNuGet 10系には未公開の依存パッケージがあるため�
 
 アプリのターゲットは.NET 10です。HTMX 4.0.0はHigLaboAppのスナップショットを同梱し、それに対応したHigLaboJsonを初期化します。取得元は[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)に記載しています。
 
-## 初回実装時の確認状況
+## 確認状況
 
 - C# / RazorのビルドとRelease発行、TypeScript / SCSSの生成を確認しました。
 - `GET /todo`と`GET /todo/add`の画面表示、空タイトル・空白タイトルのHTMX入力検証と優先度・期限の保持を確認しました。
 - 129文字のタイトル拒否、CSRFトークンなしのPOSTと不正な日付の400応答を確認しました。
 - DBのセットアップ案内と、DB未設定時に保存されないことを確認しました。
-- DBへのSQL適用は行っていません。DBを使う一覧取得・絞り込み・追加・編集・削除は、セットアップ後に確認してください。
+- 既存の外部JSON設定を使い、ローカルSQL Serverへの接続、一覧取得、期限あり・なしの絞り込み、既存Todoの編集画面取得をHTTP 200で確認しました。
+- DBへのSQL適用と、追加・編集・削除によるデータ変更は行っていません。保存・削除のDB反映は未確認です。
 
 
 ## ItemGroup / ClassInvoker / 複数行JSONのデモ
 
-起動後、ヘッダーの「UIデモ」または `/samples/higlabo-json` を開いてください。このページはDBのセットアップ前でも操作できます。
+起動後、ヘッダーの「UIデモ」または `/samples/higlabo-json` を開いてください。このページは設定ファイルを用意すれば、DBのセットアップ前でも操作できます。
 
 1. 行の「選択」ボタンや入力欄をクリックすると、ItemGroupが該当する行に`current="true"`を設定し、SCSSで青くハイライトします。キーボードでも「選択」ボタンを操作できます。
 2. 一覧名・各行のタイトル・優先度・有効チェックを変更し、「JSONを生成」を押します。`HigLaboJson.Parse(panel, "this")`の実行結果を整形して表示します。全3行がTodos配列に入り、選択行に限定されません。数値入力も文字列で、チェック状態はbooleanで表現されます。
