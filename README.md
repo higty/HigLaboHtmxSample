@@ -1,49 +1,51 @@
 # HigLabo HTMX Sample
 
-.NET 10 / ASP.NET Core / Razor / HTMX 4 / SQL Server / DbSharpによるTodoアプリです。
+English | [日本語](README.ja.md)
 
-コードの構成は[HigLaboApp](https://github.com/higty/HigLaboApp)を参考にし、[aspnet-htmx-todo-sample](https://github.com/higty/aspnet-htmx-todo-sample)のTodoを小さな1つのWebプロジェクトにまとめています。
+A Todo application built with .NET 10, ASP.NET Core, Razor, HTMX 4, SQL Server, and DbSharp.
 
-## 機能
+The project follows the structure of [HigLaboApp](https://github.com/higty/HigLaboApp) and adapts the Todo application from [aspnet-htmx-todo-sample](https://github.com/higty/aspnet-htmx-todo-sample) into a single, small web project.
 
-- Todoの一覧・追加・編集・削除
-- ItemGroupのタブでリスト表示・カード表示を切り替え（選択タブは絞り込み・再読み込み時にも維持）
-- タイトルの必須・128文字以内のサーバー検証
-- 優先度（高・中・低）と任意の期限
-- 「すべて・期限あり・期限なし」の一覧絞り込み
-- Razorで生成したHTML断片による一覧と入力エラーの部分更新
-- HigLaboJsonによるJSON送信とASP.NET CoreのCSRF検証
-- ItemGroupによるTodo一覧とデモテーブルの選択行ハイライト
-- ClassInvokerからのメソッド呼び出しと、複数行JSONのプレビュー（DB不要）
+## Features
 
-認証を持たないローカル学習用サンプルです。外部公開する場合は認証・認可、HTTPS、接続先などを利用環境に合わせて設定してください。
+- List, add, edit, and delete Todos
+- Switch between list and card views using ItemGroup tabs; the selected tab is preserved when filtering or reloading
+- Server-side validation requiring a title of no more than 128 characters
+- Priority (high, medium, or low) and an optional due date
+- Filter by all Todos, Todos with a due date, or Todos without a due date
+- Partial updates for lists and validation errors using HTML fragments rendered by Razor
+- JSON requests using HigLaboJson and ASP.NET Core CSRF validation
+- Selected-row highlighting with ItemGroup in the Todo views and demo table
+- Method calls through ClassInvoker and a JSON preview for multiple rows, with no database required
 
-## 必要なもの
+This sample is intended for local learning and has no authentication. Before exposing it externally, configure authentication, authorization, HTTPS, and database connections for your environment.
 
-- .NET SDK 10.0（Visual Studioで開く場合は.NET 10対応版）
-- SQL ServerとSQL Server Management Studio（SSMS）
-- Chromium系の最新ブラウザー
-- TypeScript / SCSSを変更する場合はNode.js 20.19以降とnpm
+## Requirements
 
-HigLaboのDLLは`Reference`に同梱しています。ローカルのHigLaboAppやhiglaboリポジトリへの参照はありません。SQL Client、Newtonsoft.JsonなどはNuGetから復元します。
+- .NET SDK 10.0; if using Visual Studio, a version that supports .NET 10
+- SQL Server and SQL Server Management Studio (SSMS)
+- An up-to-date Chromium-based browser
+- Node.js 20.19 or later and npm if modifying TypeScript or SCSS
 
-## 起動
+HigLabo DLLs are included in `Reference`. The project does not reference local HigLaboApp or higlabo repositories. SQL Client, Newtonsoft.Json, and other packages are restored from NuGet.
 
-### 1. データベースの作成
+## Getting started
 
-SSMSでサンプル用データベース`aspnet_htmx_todo_sample`を作成し、そのデータベースを選択して[Sql/Todo.sql](Sql/Todo.sql)を実行してください。旧サンプルで作成済みのTodoテーブルと5つのストアドがあれば、そのDBをそのまま使用できます。
+### 1. Create the database
 
-このSQLは新規データベース用です。`Todo`テーブルと5つのストアドを作成します。既存のTodoテーブルがあるデータベースにはそのまま適用しないでください。アプリ起動時にDBの作成・変更・データ投入は行いません。
+In SSMS, create a sample database named `aspnet_htmx_todo_sample`, select it, and run [Sql/Todo.sql](Sql/Todo.sql). If you already have the Todo table and five stored procedures from the original sample, you can reuse that database.
 
-### 2. 接続文字列の設定
+This SQL script is intended for a new database. It creates the `Todo` table and five stored procedures. Do not apply it unchanged to a database that already has a Todo table. The application does not create or modify the database or insert data at startup.
 
-旧サンプルのProgram.csと同じ外部JSONファイルを読み込みます。
+### 2. Configure the connection string
+
+The application reads the same external JSON file as Program.cs in the original sample:
 
 ```text
 C:\DevConfig\aspnet-htmx-todo-sample-config.json
 ```
 
-ファイルの内容は次の形式です。ローカルSQL Server / Windows認証の例です。
+Use the following format. This example connects to a local SQL Server using Windows authentication:
 
 ```json
 {
@@ -51,13 +53,13 @@ C:\DevConfig\aspnet-htmx-todo-sample-config.json
 }
 ```
 
-旧サンプル用のファイルが既にある場合は、そのファイルを共用できます。`TrustServerCertificate=True`はローカル開発用です。サーバー名とDB名は利用環境に合わせて変更してください。この設定ファイルはリポジトリの外に置き、実際の接続文字列をGitへ登録しないでください。
+If you already have this file for the original sample, you can share it between the applications. `TrustServerCertificate=True` is for local development. Adjust the server and database names for your environment. Keep this configuration file outside the repository, and do not commit actual connection strings to Git.
 
-起動時にJSONを読み込み、SampleSettingをDIへ登録します。設定の変更後はアプリを再起動してください。Debug / Releaseで同じファイルを使用します。接続文字列をUser Secretsや`appsettings.json`に設定する必要はありません。
+At startup, the application reads the JSON file and registers SampleSetting with dependency injection. Restart the application after changing the settings. Debug and Release use the same file. You do not need to configure the connection string in User Secrets or `appsettings.json`.
 
-設定ファイルが存在しない場合やJSONが不正な場合は起動時にエラーになります。ファイルが存在し、ConnectionStringが空の場合は、画面に設定案内を表示します。
+A missing configuration file or invalid JSON causes an error at startup. If the file exists but ConnectionString is empty, the application displays setup instructions.
 
-### 3. ビルドと実行
+### 3. Build and run
 
 ```powershell
 dotnet restore .\HigLaboHtmxSample.sln
@@ -65,88 +67,87 @@ dotnet build .\HigLaboHtmxSample.sln --no-restore
 dotnet run --project .\HigLaboHtmxSample.WebApp --launch-profile http
 ```
 
-[http://localhost:5180](http://localhost:5180)を開いてください。Visual Studioではソリューションを開き、WebAppをスタートアッププロジェクトにして`http`プロファイルで起動できます。
+Open [http://localhost:5180](http://localhost:5180). In Visual Studio, open the solution, set WebApp as the startup project, and run it with the `http` profile.
 
-設定ファイルが存在し、接続文字列が空の場合でも一覧の枠と追加画面は表示できます。一覧の取得や保存にはDBのセットアップが必要で、未設定時は案内を表示します。代替のメモリデータは使用しません。
+If the configuration file exists with an empty connection string, the list layout and add page can still be displayed. Loading or saving Todos requires database setup; the application displays guidance when it is not configured. There is no in-memory data fallback.
 
-## コードの構成
+## Project structure
 
 ```text
 HigLaboHtmxSample.sln
 HigLaboHtmxSample.WebApp/
-  Core/                   リクエスト本文・Razor応答・設定
-  Data/                   TodoRecordとDB取得処理
-    Generated/            既存サンプルから再利用したDbSharp生成クラス
-  Pages/Todo/             ページと更新API（_Api_Todo.cs）
-  View/Todo/              HTML断片・モデル・部品SCSS（_Api_View_Todo.cs）
-  wwwroot/HigLabo/         HigLabo.Web.UIの静的ファイルのコピー
-  wwwroot/js/             HTMX本体とアプリのTypeScript
-  wwwroot/css/            共通SCSSと生成済みCSS
-Sql/Todo.sql              手動適用するDB定義
-Reference/                HigLaboAppと同じHigLabo DLLと取得元・ハッシュの記録
+  Core/                   Request bodies, Razor responses, and settings
+  Data/                   TodoRecord and database retrieval
+    Generated/            DbSharp-generated classes reused from the original sample
+  Pages/Todo/             Pages and mutation APIs (_Api_Todo.cs)
+  View/Todo/              HTML fragments, models, and component SCSS (_Api_View_Todo.cs)
+  wwwroot/HigLabo/         Copies of HigLabo.Web.UI static files
+  wwwroot/js/             HTMX and application TypeScript
+  wwwroot/css/            Shared SCSS and generated CSS
+Sql/Todo.sql              Database definitions to apply manually
+Reference/                HigLabo DLLs matching HigLaboApp, with source and hash records
 ```
 
-| URL | 役割 |
+| URL | Purpose |
 | --- | --- |
-| `GET /`、`GET /todo` | Todo一覧のページ |
-| `GET /samples/higlabo-json` | DB不要のItemGroup / ClassInvoker / HigLaboJsonデモ |
-| `GET /todo/add` | 追加ページ |
-| `GET /todo/{todoId}/edit` | 編集ページ |
-| `POST /View/TodoListPanel` | 期限条件に一致する一覧のHTML |
-| `POST /api/todo/add` | 追加 |
-| `POST /api/todo/edit` | 編集 |
-| `POST /api/todo/delete` | 削除 |
+| `GET /`, `GET /todo` | Todo list page |
+| `GET /samples/higlabo-json` | ItemGroup / ClassInvoker / HigLaboJson demo without a database |
+| `GET /todo/add` | Add page |
+| `GET /todo/{todoId}/edit` | Edit page |
+| `POST /View/TodoListPanel` | List HTML matching the due-date filter |
+| `POST /api/todo/add` | Add a Todo |
+| `POST /api/todo/edit` | Edit a Todo |
+| `POST /api/todo/delete` | Delete a Todo |
 
-画面の初回表示はページ、部分表示は`/View/...`、状態変更は`/api/...`に分けています。Add/Editのパラメータクラスも分離しています。取得用の`DB`メソッドは1回のストアド呼び出しで結果を返し、追加・編集はAPIから生成クラスへ直接値を設定します。
+Pages handle initial rendering, `/View/...` returns partial HTML, and `/api/...` handles state changes. Add and Edit have separate parameter classes. Each retrieval method in `DB` returns results from one stored procedure call. For add and edit operations, the API sets values directly on the generated classes.
 
-フォームは`parameter-panel`、部品は専用属性で参照します。入力エラー時はフォームのHTMLを置換して入力値を維持し、保存成功時は`HX-Redirect`で一覧へ移動します。CSRFトークンはページのmetaタグからHTMXのリクエストヘッダーへ設定します。
+Forms are referenced through `parameter-panel`, and components through dedicated attributes. Validation errors replace the form HTML while retaining input values. Successful saves return to the list through `HX-Redirect`. The CSRF token is read from the page's meta tag and added to HTMX request headers.
 
-## TypeScript / SCSSの変更
+## Modifying TypeScript / SCSS
 
-JavaScriptとCSSの生成済みファイルを含むため、C#の通常ビルドと起動にnpmは不要です。ソースを変更した場合は、ルートで以下を実行し、生成物も一緒にコミットします。
+Generated JavaScript and CSS are included, so npm is not required for a normal C# build or for running the application. After changing the sources, run the following commands from the repository root and commit the generated files as well:
 
 ```powershell
 npm ci
 npm run build
 ```
 
-- アプリのJavaScriptは`wwwroot/js/App.ts`から生成します。
-- 部品SCSSは対応するcshtmlの隣に置き、`wwwroot/css/site.scss`から読み込みます。
-- `site.css`と`site.min.css`はSassで生成し、直接編集しません。
-- `wwwroot/HigLabo`はコピー先です。変更する場合はhiglaboの`Net9/HigLabo.Web.UI/StaticFiles`を正本として修正・コンパイルしてからコピーしてください。
-- 改行コードはCRLFです。
+- Application JavaScript is generated from `wwwroot/js/App.ts`.
+- Component SCSS lives beside its corresponding cshtml file and is imported by `wwwroot/css/site.scss`.
+- `site.css` and `site.min.css` are generated with Sass. Do not edit them directly.
+- `wwwroot/HigLabo` contains copied files. To change them, edit and compile the original sources in `Net9/HigLabo.Web.UI/StaticFiles` in the higlabo repository, then copy the output.
+- Use CRLF line endings.
 
-## DB生成コードと参照元
+## Generated database code and dependencies
 
-DbSharpクラスは、旧サンプルのコミット[`bcb5a09`](https://github.com/higty/aspnet-htmx-todo-sample/tree/bcb5a09fc4b06498b5d3bb2c40cad32f5ce339e6/aspnet-htmx-todo-sample/Data/Generated/StoredProcedure)の生成物を再利用しています。ストアド名・引数・結果列を維持しているため再生成は不要です。生成コードの元の名前空間`AspnetHtmxTodoSample.Data`も維持しています。
+The DbSharp classes are reused from commit [`bcb5a09`](https://github.com/higty/aspnet-htmx-todo-sample/tree/bcb5a09fc4b06498b5d3bb2c40cad32f5ce339e6/aspnet-htmx-todo-sample/Data/Generated/StoredProcedure) of the original sample. Stored procedure names, parameters, and result columns are unchanged, so regeneration is unnecessary. The original namespace, `AspnetHtmxTodoSample.Data`, is also preserved.
 
-スキーマを変更する場合はSQLを修正した後、DbSharpApplicationで対応クラスを生成してください。`Data/Generated`は手動編集しません。`SET NOCOUNT ON`を更新ストアドに追加すると影響件数による削除済み判定が変わるため、このサンプルのSQLでは使用していません。
+If you change the schema, update the SQL and generate the corresponding classes with DbSharpApplication. Do not edit `Data/Generated` manually. Adding `SET NOCOUNT ON` to mutation stored procedures changes the affected-row count used to detect records that have already been deleted, so this sample's SQL does not use it.
 
-HigLabo.WebのNuGet 10系には未公開の依存パッケージがあるため、HigLaboAppと同じDLL参照方式を採用しています。必要なHigLabo DLLを`Reference`に同梱し、取得元・バージョン・SHA-256を`Reference/SourceInfo.json`に記録しています。DLLを更新する場合は依存するHigLabo DLLも同じビルドのものに揃えてください。
+Some dependencies of HigLabo.Web NuGet packages in the 10.x series are unpublished, so this project uses the same DLL reference approach as HigLaboApp. Required HigLabo DLLs are included in `Reference`; their sources, versions, and SHA-256 hashes are recorded in `Reference/SourceInfo.json`. When updating DLLs, use dependent HigLabo DLLs from the same build.
 
-アプリのターゲットは.NET 10です。HTMX 4.0.0はHigLaboAppのスナップショットを同梱し、それに対応したHigLaboJsonを初期化します。取得元は[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)に記載しています。
+The application targets .NET 10. It includes an HTMX 4.0.0 snapshot from HigLaboApp and initializes the corresponding HigLaboJson integration. Sources are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## 確認状況
+## Verification status
 
-- C# / RazorのビルドとRelease発行、TypeScript / SCSSの生成を確認しました。
-- `GET /todo`と`GET /todo/add`の画面表示、空タイトル・空白タイトルのHTMX入力検証と優先度・期限の保持を確認しました。
-- 129文字のタイトル拒否、CSRFトークンなしのPOSTと不正な日付の400応答を確認しました。
-- DBのセットアップ案内と、DB未設定時に保存されないことを確認しました。
-- 既存の外部JSON設定を使い、ローカルSQL Serverへの接続、一覧取得、期限あり・なしの絞り込み、既存Todoの編集画面取得をHTTP 200で確認しました。
-- DBへのSQL適用と、追加・編集・削除によるデータ変更は行っていません。保存・削除のDB反映は未確認です。
+- C# / Razor builds, Release publishing, and TypeScript / SCSS generation have been checked.
+- Rendering of `GET /todo` and `GET /todo/add`, HTMX validation of empty and whitespace-only titles, and preservation of priority and due-date inputs have been checked.
+- Rejection of 129-character titles, POST requests without a CSRF token, and HTTP 400 responses for invalid dates have been checked.
+- Database setup guidance and prevention of saves when the database is unconfigured have been checked.
+- Using the existing external JSON configuration, connection to local SQL Server, list retrieval, filtering by the presence or absence of a due date, and retrieval of an existing Todo's edit page have been checked with HTTP 200 responses.
+- SQL has not been applied to the database, and data has not been changed through add, edit, or delete operations. Database persistence for saves and deletes remains unverified.
 
+## ItemGroup / ClassInvoker / JSON demo for multiple rows
 
-## ItemGroup / ClassInvoker / 複数行JSONのデモ
+After starting the application, open “UIデモ” (UI demo) in the header or visit `/samples/higlabo-json`. Once the configuration file is in place, this page can be used before setting up the database.
 
-起動後、ヘッダーの「UIデモ」または `/samples/higlabo-json` を開いてください。このページは設定ファイルを用意すれば、DBのセットアップ前でも操作できます。
+1. Click a row's “選択” (Select) button or an input field. ItemGroup sets `current="true"` on that row, and SCSS highlights it in blue. The Select buttons also support keyboard operation.
+2. Change the list name and each row's title, priority, and enabled checkbox, then click “JSONを生成” (Generate JSON). The page displays the formatted result of `HigLaboJson.Parse(panel, "this")`. All three rows are included in the Todos array, regardless of the selected row. Numeric inputs are represented as strings, and checkbox states as booleans.
+3. “先頭行を選択” (Select first row) uses ClassInvoker to pass the group name and row identifier to ItemGroup.changeCurrentItem, selecting the first row.
 
-1. 行の「選択」ボタンや入力欄をクリックすると、ItemGroupが該当する行に`current="true"`を設定し、SCSSで青くハイライトします。キーボードでも「選択」ボタンを操作できます。
-2. 一覧名・各行のタイトル・優先度・有効チェックを変更し、「JSONを生成」を押します。`HigLaboJson.Parse(panel, "this")`の実行結果を整形して表示します。全3行がTodos配列に入り、選択行に限定されません。数値入力も文字列で、チェック状態はbooleanで表現されます。
-3. 「先頭行を選択」はClassInvokerからItemGroup.changeCurrentItemへグループ名と行番号を渡し、1行目を選択します。
+The array's parent element has `name="Todos" hig-property-type="Array"`, and each row has `hig-property-type="Object"`. The name attributes of inputs inside each row become property names.
 
-配列の親要素には`name="Todos" hig-property-type="Array"`、各行には`hig-property-type="Object"`を付けます。行内のinputのname属性がプロパティ名になります。
-
-ClassInvokerの使用例は次の2つです。初期化時にSampleAppとItemGroupのインスタンスを`addClass`で登録しています。
+The following two examples use ClassInvoker. The SampleApp and ItemGroup instances are registered with `addClass` during initialization:
 
 ```html
 <button type="button" class-invoker="click"
@@ -159,19 +160,18 @@ ClassInvokerの使用例は次の2つです。初期化時にSampleAppとItemGro
 </button>
 ```
 
-実装は`Pages/Samples/JsonSample.cshtml`と`wwwroot/js/App.ts`です。JSONは実際のパーサーで生成し、textContentで表示しています。このデモの操作はサーバーへ送信せず、保存もしません。既存のTodoフォームでは同じHigLaboJsonを使ってHTMXリクエストをJSON化しています。
+The implementation is in `Pages/Samples/JsonSample.cshtml` and `wwwroot/js/App.ts`. JSON is generated by the actual parser and displayed using textContent. Demo interactions do not send requests to the server or save data. The Todo forms use the same HigLaboJson integration to serialize HTMX requests as JSON.
 
-デモページはブラウザーで行選択、ClassInvoker呼び出し、編集値・チェック状態のJSON反映を確認しています。DBを使うTodo一覧でも、リストとカードの選択ハイライトを確認しました。
+Row selection, ClassInvoker calls, and inclusion of edited values and checkbox states in the JSON have been checked in a browser. Selection highlighting in both the database-backed Todo list and card views has also been checked.
 
+## Switching Todo views
 
-## Todo一覧の表示切り替え
+Open TODO from the header and use the “リスト” (List) and “カード” (Card) tabs to switch views. The tabs use `item-group="TodoViewMode"` with `item-group-id="List"` or `"Card"`.
 
-ヘッダーのTODOから一覧を開き、「リスト」「カード」のタブで表示形式を切り替えます。タブには`item-group="TodoViewMode"`と`item-group-id="List"`または`"Card"`を指定しています。
+As in HigLaboApp, the tabs and their content panels share the same `item-group` and `item-group-id`. Panels use the `item-group-current-only-visible` class, and visibility follows the `current="true"` attribute managed directly by ItemGroup.
 
-HigLaboAppと同じく、タブと表示パネルに同じ`item-group`・`item-group-id`を付けます。パネルには`item-group-current-only-visible`クラスを指定し、ItemGroupが直接付け替える`current="true"`で表示を切り替えます。
+The tabs sit outside the region updated by HTMX. After an HTML update, HigLabo.Web.UI's `HtmlElementQueryInvoke("[todo-view-tabs] [current='true']", "setCurrentItem")` applies the active tab to the new content panels. The existing ClassInvoker handles this response header, preserving the view mode after filtering by due date or reloading.
 
-タブはHTMX更新領域の外に置いています。HTML更新後は、HigLabo.Web.UIの`HtmlElementQueryInvoke("[todo-view-tabs] [current='true']", "setCurrentItem")`で現在のタブを新しい表示パネルにも反映します。この応答ヘッダーを既存のClassInvokerが処理し、期限絞り込み・再読み込み後も表示形式を維持します。
+The list and cards are generated from the same database result, fetched once. Row and card selection also uses the same ItemGroup, keeping selections in sync when switching views. No new APIs or database objects have been added.
 
-リストとカードは同じ1回のDB取得結果から生成します。行・カードの選択も同じItemGroupを使用し、表示形式を切り替えても選択状態が対応します。新しいAPIやDBオブジェクトは追加していません。
-
-ブラウザーで既存Todoデータを使い、リストとカードの相互切り替え、カード表示中の期限絞り込み・再読み込み後のタブ維持、両ビュー間の選択状態の対応、ヘッダーの現在地表示を確認しています。
+Using existing Todo data in a browser, switching between list and card views, preserving the active tab after filtering or reloading in card view, keeping selection in sync across both views, and highlighting the active header navigation item have been checked.
